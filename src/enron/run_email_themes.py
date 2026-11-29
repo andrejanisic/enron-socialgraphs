@@ -24,7 +24,7 @@ embeddings are kept in results/email_themes/embeddings/, so later runs take seco
 Pasted news articles (bylines, news agencies) are set aside and counted separately.
 
 Outputs: results/email_themes/ (summary.md + CSV tables, theme_table.csv for the
-paper) and figures/ (.png): fig_theme_coverage (main), fig_si_word_comparison
+paper) and figures/ (.png): fig_theme_coverage (main: theme shares in Congress and the emails), fig_si_word_comparison
 (supplement: typical words).
 
 Two hand checks: hand_check_template.csv (term list, retrieval and untagged emails)
@@ -45,7 +45,7 @@ from enron.congress_text import PROCEDURE_WORDS
 from enron.emails import prepare_emails
 from enron.loaders import load_emails, load_people
 from enron.paths import DATA_DIR, FIGURES_DIR, PROJECT_ROOT, RESULTS_DIR
-from enron.plots import plot_theme_coverage, plot_typical_words
+from enron.plots import plot_theme_shares, plot_typical_words
 from enron.reporting import md_table
 from enron.text import compare_rates, join_phrases, lemmatise, load_nlp, term_rates, written_forms
 
@@ -65,10 +65,7 @@ LABELS = DATA_DIR / "hand_check_emails.csv"   # the filled-in hand check
 RETRIEVAL_LABELS = DATA_DIR / "hand_check_retrieval.csv"   # the filled-in retrieval check
 MIN_RETRIEVAL_WORDS = 30      # shorter emails are not scored: too little text to place
 SENSITIVITY = (98, 99.5)      # other percentiles reported for the thresholds
-# Short theme names for the figures
-SHORT_NAMES = {1: "LJM partnerships", 2: "SPEs and Raptors", 3: "Andersen and audits",
-               4: "Board and pay", 5: "Retirement savings", 6: "Analysts and ratings",
-               7: "Bankruptcy and layoffs", 8: "Energy trading"}
+ENERGY_THEME = 8              # the one theme the emails share (shown last in fig_theme_coverage)
 
 
 def parse_args():
@@ -227,8 +224,8 @@ def write_summary(steps, coverage, agreement, thresholds, words, n_hand, args) -
         "(yes/no), then run `uv run python -m enron.check_email_themes --labels "
         "data/hand_check_retrieval.csv --key results/email_themes/hand_check_retrieval_key.csv`.", "",
         "## Figures", "",
-        "- `fig_theme_coverage`: how many times more often Congress uses each theme's terms than "
-        "the emails (main)",
+        "- `fig_theme_coverage`: share of Congress passages and of the employees' emails with each "
+        "theme (main)",
         "- `fig_si_word_comparison`: the words most typical of each text (supplement)",
     ]
     (OUT / "summary.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
@@ -317,11 +314,11 @@ def main():
 
     table = theme_table(coverage)
     table.to_csv(OUT / "theme_table.csv", index=False)
-    plot_theme_coverage(pd.DataFrame({
-        "congress": coverage["Congress terms per 10k words"].to_numpy(),
-        "emails": coverage["email terms per 10k words"].to_numpy(),
+    plot_theme_shares(pd.DataFrame({
+        "congress": coverage["Congress texts with theme (%)"].to_numpy(),
+        "emails": coverage["emails with theme (%)"].to_numpy(),
         "n_emails": coverage["emails with theme"].to_numpy()},
-        index=[SHORT_NAMES.get(i, n) for i, n in names.items()]), FIGURES_DIR / "fig_theme_coverage")
+        index=list(names)), FIGURES_DIR / "fig_theme_coverage", exception=names[ENERGY_THEME])
     shown = typical_words(words)
     forms = written_forms(list(emails["text"]) + list(passages["text"]), shown)
     glossary = {}

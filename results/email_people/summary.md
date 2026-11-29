@@ -9,7 +9,7 @@ One group per person, in this order: named by Congress (named at least once in t
 | group | people | emails_written | congress_written | energy_written | members |
 |---|---|---|---|---|---|
 | Named by Congress | 8 | 474 | 7 | 34 | John Lavorato; Louise Kitchen; Steven Kean; Rick Buy; Kenneth Lay; Richard Sanders; James Derrick; Jeffery Skilling |
-| Central core | 28 | 5357 | 8 | 731 | Mark Taylor; Sara Shackleton; Michael Grigsby; Tana Jones; Kim Ward; John Arnold; Barry Tycholiz; Gerald Nemec; Matthew Lenhart; Susan Bailey; Kimberly Watson; William Whalley Williams |
+| Central core | 28 | 5354 | 8 | 728 | Mark Taylor; Sara Shackleton; Michael Grigsby; Tana Jones; Kim Ward; John Arnold; Barry Tycholiz; Gerald Nemec; Matthew Lenhart; Susan Bailey; Kimberly Watson; William Whalley Williams |
 | Brokers | 7 | 376 | 2 | 135 | Diana Scholtes; Don Baughman; John M. Forney; Robert Badeer; Kay Mann; Larry Campbell; Mary C. Hain |
 | Others | 105 | 3218 | 28 | 332 | Lindy Donoho; Dan Hyvl; Keith Holst; Elizabeth Sager; Dutch Quigley; Stacy Dickson; Hunter Shively; Scott Neal; Kam Keiser; Kevin Presto; Tracy Geaccone; Douglas Gilberth-Smith |
 
@@ -17,10 +17,10 @@ One group per person, in this order: named by Congress (named at least once in t
 
 | group | observed | expected | chance_low | chance_high | ratio | p_high | p_low |
 |---|---|---|---|---|---|---|---|
-| Named by Congress | 7.000 | 2.300 | 0.000 | 6.000 | 3.090 | 0.007 | 0.998 |
+| Named by Congress | 7.000 | 2.300 | 0.000 | 6.000 | 3.070 | 0.007 | 0.998 |
 | Central core | 8.000 | 25.600 | 19.000 | 32.000 | 0.310 | 1.000 | 0.000 |
-| Brokers | 2.000 | 1.800 | 0.000 | 5.000 | 1.120 | 0.539 | 0.739 |
-| Others | 28.000 | 15.300 | 9.000 | 22.000 | 1.820 | 0.000 | 1.000 |
+| Brokers | 2.000 | 1.800 | 0.000 | 5.000 | 1.120 | 0.540 | 0.735 |
+| Others | 28.000 | 15.300 | 9.000 | 22.000 | 1.830 | 0.000 | 1.000 |
 
 ## Who received them
 
@@ -28,10 +28,10 @@ Recipients without the sender; each email weighted 1 / number of recipients.
 
 | group | observed | expected | chance_low | chance_high | ratio | p_high | p_low |
 |---|---|---|---|---|---|---|---|
-| Named by Congress | 8.667 | 3.500 | 0.600 | 7.167 | 2.450 | 0.004 | 0.996 |
-| Central core | 12.500 | 23.000 | 16.833 | 29.129 | 0.540 | 1.000 | 0.000 |
-| Brokers | 0.333 | 1.200 | 0.000 | 3.500 | 0.280 | 0.781 | 0.243 |
-| Others | 18.500 | 15.100 | 9.378 | 20.967 | 1.230 | 0.126 | 0.876 |
+| Named by Congress | 8.667 | 3.500 | 0.500 | 7.195 | 2.450 | 0.004 | 0.996 |
+| Central core | 12.500 | 23.000 | 16.733 | 29.067 | 0.540 | 1.000 | 0.000 |
+| Brokers | 0.333 | 1.200 | 0.000 | 3.500 | 0.280 | 0.777 | 0.244 |
+| Others | 18.500 | 15.100 | 9.405 | 21.000 | 1.230 | 0.125 | 0.877 |
 
 ## For contrast: energy emails
 
@@ -40,18 +40,18 @@ Written:
 | group | observed | expected | chance_low | chance_high | ratio | p_high | p_low |
 |---|---|---|---|---|---|---|---|
 | Named by Congress | 34.000 | 61.900 | 48.000 | 76.000 | 0.550 | 1.000 | 0.000 |
-| Central core | 731.000 | 700.200 | 668.000 | 732.000 | 1.040 | 0.031 | 0.974 |
-| Brokers | 135.000 | 49.200 | 37.000 | 62.000 | 2.740 | 0.000 | 1.000 |
-| Others | 332.000 | 420.700 | 391.000 | 451.000 | 0.790 | 1.000 | 0.000 |
+| Central core | 728.000 | 698.300 | 667.000 | 730.000 | 1.040 | 0.037 | 0.968 |
+| Brokers | 135.000 | 49.000 | 37.000 | 62.000 | 2.750 | 0.000 | 1.000 |
+| Others | 332.000 | 419.800 | 390.000 | 450.000 | 0.790 | 1.000 | 0.000 |
 
 Received:
 
 | group | observed | expected | chance_low | chance_high | ratio | p_high | p_low |
 |---|---|---|---|---|---|---|---|
-| Named by Congress | 126.155 | 97.300 | 80.959 | 113.898 | 1.300 | 0.000 | 1.000 |
-| Central core | 595.056 | 629.100 | 598.543 | 659.471 | 0.950 | 0.985 | 0.015 |
-| Brokers | 65.291 | 32.300 | 23.497 | 41.504 | 2.020 | 0.000 | 1.000 |
-| Others | 408.499 | 413.200 | 384.698 | 442.120 | 0.990 | 0.623 | 0.377 |
+| Named by Congress | 125.321 | 96.900 | 80.708 | 113.563 | 1.290 | 0.001 | 1.000 |
+| Central core | 592.889 | 627.400 | 596.980 | 657.464 | 0.940 | 0.987 | 0.013 |
+| Brokers | 65.291 | 32.100 | 23.286 | 41.565 | 2.030 | 0.000 | 1.000 |
+| Others | 408.499 | 412.400 | 383.475 | 440.957 | 0.990 | 0.605 | 0.395 |
 
 ## When
 
@@ -75,16 +75,16 @@ Received:
 
 | variant | side | central core: observed | expected | ratio | p_low | p_high | named: observed | named: expected | named: p_high |
 |---|---|---|---|---|---|---|---|---|---|
-| main (PageRank top 20%, weighted receiving) | written | 8.000 | 25.656 | 0.312 | 0.000 | 1.000 | 7.000 | 2.249 | 0.006 |
-| main (PageRank top 20%, weighted receiving) | received | 12.500 | 22.984 | 0.544 | 0.000 | 1.000 | 8.667 | 3.560 | 0.005 |
-| central = top 20% by links | written | 10.000 | 17.362 | 0.576 | 0.013 | 0.993 | 7.000 | 2.249 | 0.006 |
-| central = top 20% by links | received | 15.833 | 12.984 | 1.219 | 0.852 | 0.150 | 8.667 | 3.560 | 0.005 |
-| receiving unweighted | written | 8.000 | 25.656 | 0.312 | 0.000 | 1.000 | 7.000 | 2.249 | 0.006 |
-| receiving unweighted | received | 17.000 | 37.136 | 0.458 | 0.001 | 1.000 | 12.000 | 5.311 | 0.025 |
-| forwarded text included | written | 16.000 | 33.643 | 0.476 | 0.000 | 1.000 | 7.000 | 2.927 | 0.023 |
-| forwarded text included | received | 19.900 | 30.189 | 0.659 | 0.003 | 0.998 | 10.667 | 4.643 | 0.003 |
-| named = named 10+ times | written | 11.000 | 27.193 | 0.405 | 0.000 | 1.000 | 3.000 | 0.370 | 0.006 |
-| named = named 10+ times | received | 18.000 | 25.680 | 0.701 | 0.006 | 0.995 | 2.500 | 0.437 | 0.010 |
+| main (PageRank top 20%, weighted receiving) | written | 8.000 | 25.742 | 0.311 | 0.000 | 1.000 | 7.000 | 2.216 | 0.008 |
+| main (PageRank top 20%, weighted receiving) | received | 12.500 | 23.048 | 0.542 | 0.000 | 1.000 | 8.667 | 3.542 | 0.006 |
+| central = top 20% by links | written | 10.000 | 17.368 | 0.576 | 0.012 | 0.995 | 7.000 | 2.216 | 0.008 |
+| central = top 20% by links | received | 15.833 | 12.916 | 1.226 | 0.852 | 0.149 | 8.667 | 3.542 | 0.006 |
+| receiving unweighted | written | 8.000 | 25.742 | 0.311 | 0.000 | 1.000 | 7.000 | 2.216 | 0.008 |
+| receiving unweighted | received | 17.000 | 37.060 | 0.459 | 0.000 | 1.000 | 12.000 | 5.210 | 0.023 |
+| forwarded text included | written | 16.000 | 33.672 | 0.475 | 0.000 | 1.000 | 7.000 | 2.902 | 0.027 |
+| forwarded text included | received | 19.900 | 30.177 | 0.659 | 0.002 | 0.999 | 10.667 | 4.682 | 0.004 |
+| named = named 10+ times | written | 11.000 | 27.242 | 0.404 | 0.000 | 1.000 | 3.000 | 0.358 | 0.005 |
+| named = named 10+ times | received | 18.000 | 25.722 | 0.700 | 0.004 | 0.997 | 2.500 | 0.458 | 0.010 |
 
 ## People outside the email network
 

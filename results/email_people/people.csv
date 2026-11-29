@@ -1,10 +1,10 @@
 person_id,full_name,role,department,group,congress_mentions,pagerank_rank,degree,z_weighted,z_links,written,written_congress,written_energy,received,received_congress
 85,John Lavorato,Executive,EWS,Named by Congress,1,2,79,-1.75,6.13,62,0,4,429,5
 88,Louise Kitchen,Executive,EWS,Named by Congress,1,6,54,3.24,-1.83,260,3,17,335,2
-52,Steven Kean,Executive,Enron,Named by Congress,4,89,25,1.75,-2.6,56,0,7,133,2
+52,Steven Kean,Executive,Enron,Named by Congress,4,89,25,1.75,-2.6,56,0,7,131,2
 117,Rick Buy,Executive,Enron,Named by Congress,91,94,20,-0.65,-2.02,43,3,2,71,0
 77,Kenneth Lay,Executive,Enron,Named by Congress,122,111,59,-2.51,4.3,6,0,1,39,2
-8,Richard Sanders,Legal,ENA Legal,Named by Congress,1,113,17,-1.51,-1.39,20,1,0,54,0
+8,Richard Sanders,Legal,ENA Legal,Named by Congress,1,113,17,-1.51,-1.39,20,1,0,53,0
 55,James Derrick,Legal,Enron,Named by Congress,19,138,11,-0.53,0.86,21,0,3,22,1
 61,Jeffery Skilling,Executive,Enron,Named by Congress,589,140,28,-1.24,-1.0,6,0,0,21,0
 1,Mark Taylor,Legal,ENA Legal,Central core,0,1,69,3.89,5.0,69,0,4,960,0
@@ -19,7 +19,7 @@ person_id,full_name,role,department,group,congress_mentions,pagerank_rank,degree
 136,Susan Bailey,Legal,ENA Legal,Central core,0,12,14,-0.89,-1.97,73,0,4,573,1
 80,Kimberly Watson,VP / Director,ETS,Central core,0,13,21,25.81,0.1,221,0,5,300,0
 12,William Whalley Williams,Manager / staff,ENA West Power Real Time,Central core,0,14,24,60.15,31.35,251,0,52,113,0
-59,Jeff Dasovich,Gov. & regulatory,Regulatory and Government Affairs,Central core,0,15,34,17.38,7.63,727,0,281,252,2
+59,Jeff Dasovich,Gov. & regulatory,Regulatory and Government Affairs,Central core,0,15,34,17.38,7.63,724,0,278,252,2
 133,Steven Harris,VP / Director,ETS,Central core,0,16,19,39.14,-2.03,66,0,5,397,0
 95,Marie Heard,Legal,ENA Legal,Central core,0,17,15,-0.78,-2.38,106,0,4,287,0
 29,Debra Perlingiere,Legal,ENA Legal,Central core,0,18,26,19.63,0.41,34,0,2,112,0
@@ -27,14 +27,14 @@ person_id,full_name,role,department,group,congress_mentions,pagerank_rank,degree
 47,Lawrence Greg Whalley,Executive,EWS,Central core,0,20,32,-0.96,-2.68,31,0,2,164,9
 37,Eric Bass,Trading,ENA Gas Texas,Central core,0,21,20,19.1,-0.71,162,0,1,92,0
 132,Stephanie Panus,Legal,ENA Legal,Central core,0,22,24,4.0,0.62,188,0,8,285,0
-116,Richard Shapiro,Gov. & regulatory,Regulatory and Government Affairs,Central core,0,23,20,-0.66,-1.71,94,3,17,651,1
+116,Richard Shapiro,Gov. & regulatory,Regulatory and Government Affairs,Central core,0,23,20,-0.66,-1.71,94,3,17,648,1
 74,Kate Symes,Manager / staff,ENA West Power Real Time,Central core,0,24,18,57.96,4.94,119,0,19,217,0
 19,Chris Germany,Trading,ENA Gas East,Central core,0,25,27,10.28,2.45,261,1,19,37,0
 98,Mark Whitt,Trading,ENA Gas West,Central core,0,26,17,10.19,2.79,104,0,4,135,0
 15,Cara Semperger,Manager / staff,ENA West Power,Central core,0,27,17,25.93,4.11,99,0,19,68,0
 16,Carol St. Clair,Legal,ENA Legal,Central core,0,28,13,-0.6,-2.15,252,1,3,382,1
 106,Michelle Lokay,VP / Director,ETS,Central core,0,29,17,18.68,-2.27,142,0,82,177,0
-23,James Steffes,Gov. & regulatory,Regulatory and Government Affairs,Central core,0,30,23,2.8,0.09,242,0,65,271,2
+23,James Steffes,Gov. & regulatory,Regulatory and Government Affairs,Central core,0,30,23,2.8,0.09,242,0,65,269,2
 30,Diana Scholtes,Trading,ENA West Power,Brokers,0,35,15,13.82,5.96,40,0,3,68,0
 31,Don Baughman,Trading,ENA East Power,Brokers,0,45,17,28.06,2.8,41,1,6,18,0
 90,John M. Forney,Trading,ENA East Power,Brokers,0,49,13,4.87,5.84,86,0,46,24,0

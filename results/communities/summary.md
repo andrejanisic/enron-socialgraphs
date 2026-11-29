@@ -2,7 +2,7 @@
 
 Graph: 153 people with at least one link, 1511 undirected
 links (weight = emails in both directions, emails to oneself left out).
-Left out for having no links to anyone else: Mary Fischer, kopper-m.
+Left out for having no links to anyone else: Mary Fischer, Michael Kopper.
 Louvain was run with 50 seeds; the run with the highest Q is used.
 Communities are numbered by size (C1 = largest).
 

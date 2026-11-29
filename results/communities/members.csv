@@ -26,7 +26,7 @@ person_id,folder,full_name,role,department,community,strength,degree
 148,white-s,Stacey White,VP / Director,Energy Operations,1,84,20
 55,derrick-j,James Derrick,Legal,Enron,1,80,14
 83,campbell-l,Larry Campbell,Manager / staff,ETS,1,77,10
-150,causey-r,causey-r,Unknown,,1,77,18
+150,causey-r,Richard Causey,Unknown,,1,77,18
 61,skilling-j,Jeffery Skilling,Executive,Enron,1,76,31
 70,hernandez-j,Juan Hernandez,Unknown,ENA East Power,1,76,9
 65,stepenovitch-j,Joe Stepenovitch,Trading,ENA East Power,1,74,6
@@ -35,20 +35,20 @@ person_id,folder,full_name,role,department,community,strength,degree
 54,kaminski-v,Vince Kaminski,VP / Director,EWS,1,62,21
 60,king-j,Jeff King,Manager / staff,ENA East Power,1,57,10
 41,brawner-s,Sandra Brawner,VP / Director,ENA Gas East,1,56,17
-153,mcmahon-j,mcmahon-j,Unknown,,1,56,19
+153,mcmahon-j,Jeffrey Mcmahon,Unknown,,1,56,19
 21,richey-c,Cooper Richey,Manager / staff,ENA West Power,1,54,11
 20,stokley-c,Chris Stokley,Manager / staff,ENA West Power,1,51,14
-155,mintz-j,mintz-j,Unknown,,1,40,15
+155,mintz-j,Jordan Mintz,Unknown,,1,40,15
 119,benson-r,Robert Benson,VP / Director,ENA East Power,1,35,14
 107,carson-m,Mike Carson,Unknown,ENA East Power,1,30,11
 146,delainey-d,David Delainey,Executive,EWS,1,28,12
 48,lewis-a,Andrew Lewis,VP / Director,ENA Gas Central,1,23,10
-151,glisan-b,glisan-b,Unknown,,1,20,11
+151,glisan-b,Ben Glisan,Unknown,,1,20,11
 64,quenet-j,Joe Quenet,Unknown,ENA East Power,1,17,11
 142,donohoe-t,Tom Donohoe,Unknown,ENA Gas Central,1,16,8
 24,thomas-p,Paul Thomas,Unknown,ENA East Power,1,14,6
-154,watkins-s,watkins-s,Unknown,,1,11,5
-149,fastow-a,fastow-a,Unknown,,1,9,5
+154,watkins-s,Sherron Watkins,Unknown,,1,11,5
+149,fastow-a,Andrew Fastow,Unknown,,1,9,5
 108,grigsby-m,Michael Grigsby,Trading,ENA Gas West,2,1319,42
 104,lenhart-m,Matthew Lenhart,Manager / staff,ENA Gas West,2,592,24
 37,bass-e,Eric Bass,Trading,ENA Gas Texas,2,449,20

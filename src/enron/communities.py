@@ -7,6 +7,7 @@ the script that runs everything is `enron.run_communities`.
 
 import itertools
 from collections import Counter
+from pathlib import Path
 
 import networkx as nx
 import numpy as np
@@ -260,6 +261,43 @@ def group_names(members: pd.DataFrame) -> dict:
     for c, grp in members.groupby("community"):
         dept = grp["department"].dropna()
         names[c] = dept.value_counts().index[0] if len(dept) else ""
+    return names
+
+
+def hand_names(members: pd.DataFrame, path) -> dict:
+    """Names written by hand for the communities (data/community_names.csv: name,
+    check_departments separated by ';').
+
+    A community gets a name when its most common department is the name's first check
+    department and its members include every other one. Names are matched by
+    department, not by community number, so they stay right when a rerun numbers the
+    communities differently or finds one community more or fewer. A community no name
+    fits keeps its most common department; a name fitting several communities goes to
+    the largest (lowest number); a name no community fits is not used."""
+    path = Path(path)
+    if not path.exists():
+        return {}
+    rules = []
+    for row in pd.read_csv(path).itertuples(index=False):
+        checks = [d.strip() for d in str(row.check_departments).split(";") if d.strip()]
+        if checks:
+            rules.append((row.name, checks))
+    names = {}
+    for c, grp in sorted(members.groupby("community"), key=lambda t: t[0]):
+        dept = grp["department"].dropna()
+        if not len(dept):
+            continue
+        top, present = dept.value_counts().index[0], set(dept)
+        fits = [name for name, checks in rules
+                if checks[0] == top and all(d in present for d in checks[1:])
+                and name not in names.values()]
+        if len(fits) == 1:
+            names[c] = fits[0]
+        elif len(fits) > 1:
+            print(f"  C{c} fits several names {fits}: kept its department as name")
+    unused = [name for name, _ in rules if name not in names.values()]
+    if unused:
+        print(f"  community names not used (no community has their departments): {', '.join(unused)}")
     return names
 
 
