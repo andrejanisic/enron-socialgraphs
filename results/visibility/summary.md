@@ -1,6 +1,6 @@
 # Analysis 3: hidden vs public people
 
-147 people with links; 8 named in Congress (mentions
+153 people with links; 14 named in Congress (mentions
 hand-checked as wrong left out).
 
 ## RQ1: does centrality predict who was named?
@@ -12,25 +12,31 @@ people among the 20 most central, against chance (hypergeometric).
 
 | measure | AUC | p_AUC | rho | p_rho | named_in_top20 | expected_top20 | p_top20 |
 |---|---|---|---|---|---|---|---|
-| PageRank | 0.409 | 0.805 | -0.077 | 0.345 | 2 | 1.088 | 0.298 |
-| Emails received | 0.500 | 0.489 | -0.007 | 0.942 | 2 | 1.088 | 0.298 |
-| Emails sent | 0.619 | 0.140 | 0.092 | 0.266 | 1 | 1.088 | 0.699 |
-| Betweenness | 0.500 | 0.481 | -0.006 | 0.952 | 2 | 1.088 | 0.298 |
-| Eigenvector | 0.647 | 0.084 | 0.113 | 0.171 | 1 | 1.088 | 0.699 |
+| PageRank | 0.293 | 0.995 | -0.217 | 0.007 | 2 | 1.830 | 0.574 |
+| Emails received | 0.321 | 0.988 | -0.192 | 0.016 | 2 | 1.830 | 0.574 |
+| Emails sent | 0.455 | 0.719 | -0.053 | 0.497 | 1 | 1.830 | 0.872 |
+| Betweenness | 0.460 | 0.699 | -0.053 | 0.523 | 2 | 1.830 | 0.574 |
+| Eigenvector | 0.489 | 0.559 | -0.021 | 0.793 | 1 | 1.830 | 0.872 |
 
 Where the named people rank (percentile 100 = most central; broker_z = betweenness
 against shuffled graphs):
 
 | full_name | role | mentions | PageRank percentile | broker_z |
 |---|---|---|---|---|
-| John Lavorato | Executive | 1 | 99.32 | -1.00 |
-| Louise Kitchen | Executive | 1 | 96.60 | 2.21 |
-| Steven Kean | Executive | 4 | 40.14 | -0.29 |
-| Rick Buy | Executive | 91 | 36.73 | -0.70 |
-| Kenneth Lay | Executive | 122 | 25.17 | -1.70 |
-| Richard Sanders | Legal | 1 | 23.81 | -0.63 |
-| James Derrick | Legal | 19 | 6.80 | -0.43 |
-| Jeffery Skilling | Executive | 589 | 5.44 | -0.82 |
+| John Lavorato | Executive | 1 | 99.35 | -1.05 |
+| Louise Kitchen | Executive | 1 | 98.04 | 2.55 |
+| Rick Buy | Executive | 91 | 56.21 | -0.66 |
+| Steven Kean | Executive | 4 | 47.06 | -0.14 |
+| Kenneth Lay | Executive | 122 | 32.68 | -1.71 |
+| Richard Sanders | Legal | 1 | 28.10 | -0.66 |
+| Jeffrey Mcmahon | Unknown | 184 | 24.18 | -0.82 |
+| Jeffery Skilling | Executive | 589 | 17.65 | -1.10 |
+| James Derrick | Legal | 19 | 13.73 | -0.59 |
+| Richard Causey | Unknown | 113 | 10.46 | -0.25 |
+| Ben Glisan | Unknown | 62 | 6.54 | -0.51 |
+| Jordan Mintz | Unknown | 76 | 4.58 | -0.60 |
+| Sherron Watkins | Unknown | 241 | 1.96 | -0.32 |
+| Andrew Fastow | Unknown | 538 | 1.31 | -0.30 |
 
 ## Roles
 
@@ -44,48 +50,45 @@ Share of each role named in Congress:
 | Gov. & regulatory | 5 | 0 | 0.00 |
 | Trading | 38 | 0 | 0.00 |
 | Manager / staff | 27 | 0 | 0.00 |
-| Unknown | 22 | 0 | 0.00 |
+| Unknown | 28 | 6 | 0.21 |
 
-Executives: 6 of 8 named people vs
+Executives: 6 of 14 named people vs
 9 of 139 others (Fisher exact p
-9.9e-06, odds ratio 43.3).
+0.0006, odds ratio 10.8).
 
 ## RQ2: brokers
 
 Broker = betweenness z-score >= 2.0 against 100 degree-preserving shuffled
-graphs, and at least 5 links. 14 brokers; 13 never
+graphs, and at least 5 links. 11 brokers; 10 never
 named in Congress.
 
 | full_name | role | community | broker_z | degree | named |
 |---|---|---|---|---|---|
-| Stacy Dickson | Legal | 5 | 6.98 | 9 | False |
-| Jeff Dasovich | Gov. & regulatory | 7 | 4.44 | 34 | False |
-| Errol McLaughlin | Manager / staff | 1 | 3.73 | 15 | False |
-| Michael Grigsby | Trading | 2 | 3.66 | 42 | False |
-| Kate Symes | Manager / staff | 3 | 3.59 | 18 | False |
-| Larry Campbell | Manager / staff | 1 | 3.34 | 10 | False |
-| Kay Mann | Legal | 5 | 3.22 | 19 | False |
-| Steven Harris | VP / Director | 4 | 3.12 | 19 | False |
-| William Whalley Williams | Manager / staff | 3 | 3.00 | 24 | False |
-| Joe Stepenovitch | Trading | 1 | 2.91 | 6 | False |
-| Barry Tycholiz | Trading | 6 | 2.89 | 32 | False |
-| Tana Jones | Legal | 5 | 2.83 | 30 | False |
-| Kevin Hyatt | VP / Director | 4 | 2.79 | 21 | False |
-| Louise Kitchen | Executive | 1 | 2.21 | 54 | True |
+| Jeff Dasovich | Gov. & regulatory | 9 | 4.73 | 34 | False |
+| Stacy Dickson | Legal | 5 | 4.65 | 9 | False |
+| Barry Tycholiz | Trading | 6 | 4.22 | 32 | False |
+| Tana Jones | Legal | 5 | 3.59 | 30 | False |
+| Michael Grigsby | Trading | 2 | 3.52 | 42 | False |
+| Larry Campbell | Manager / staff | 1 | 3.40 | 10 | False |
+| Errol McLaughlin | Manager / staff | 8 | 2.80 | 15 | False |
+| Steven Harris | VP / Director | 4 | 2.72 | 19 | False |
+| Louise Kitchen | Executive | 1 | 2.55 | 58 | True |
+| William Whalley Williams | Manager / staff | 3 | 2.53 | 24 | False |
+| Kay Mann | Legal | 5 | 2.27 | 20 | False |
 
 ## Groups (central = top 20% by PageRank)
 
 | group | Executive | Legal | VP / Director | Gov. & regulatory | Trading | Manager / staff | Unknown |
 |---|---|---|---|---|---|---|---|
 | Public faces | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Hidden core | 1 | 9 | 3 | 3 | 7 | 4 | 1 |
-| Public only | 4 | 2 | 0 | 0 | 0 | 0 | 0 |
-| Others | 8 | 9 | 17 | 2 | 31 | 23 | 21 |
+| Hidden core | 1 | 9 | 3 | 3 | 7 | 5 | 1 |
+| Public only | 4 | 2 | 0 | 0 | 0 | 0 | 6 |
+| Others | 8 | 9 | 17 | 2 | 31 | 22 | 21 |
 
 ## Agreement with the full-corpus network
 
 PageRank on this graph vs the full-corpus network, 142 people in
-both: Spearman rho = 0.40.
+both: Spearman rho = 0.43.
 
 ## Figures
 

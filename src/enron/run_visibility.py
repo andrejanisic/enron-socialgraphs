@@ -139,7 +139,7 @@ def main():
 
     # 1. data
     people = load_people()
-    G = load_email_graph()
+    G = load_email_graph(mailboxes_only=False)
     H, _ = cm.split_isolates(to_undirected(G))
     D = to_directed(G, nodes=H.nodes())
     mentions = load_congress_mentions()

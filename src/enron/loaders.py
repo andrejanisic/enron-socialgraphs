@@ -12,7 +12,7 @@ from pathlib import Path
 import networkx as nx
 import pandas as pd
 
-from enron.paths import EXTERNAL_DB, GRAPH_PATH, MAIN_DB
+from enron.paths import EXTERNAL_DB, GRAPH_PATH, MAIN_DB, RESULTS_DIR
 
 
 # ------------------------------------------------------------------ graph ---
@@ -100,11 +100,20 @@ def load_people() -> pd.DataFrame:
     return people.drop(columns=["mail", "no_info"]).set_index("person_id")
 
 
+# People Congress named but the mailbox data leave out, with their mention counts
+# (written by run_congress_people from the name matching in the congressional documents)
+NAMED_WITHOUT_MAILBOX = RESULTS_DIR / "congress_people" / "missing_from_148.csv"
+
+
 def load_congress_mentions() -> pd.Series:
     """Number of times each person is named in the Congress documents.
 
-    Index = person_id (people outside the main database are left out); mentions
-    hand-checked as the wrong person are not counted.
+    Index = person_id. For the 148 mailbox owners the counts come from the
+    hand-checked mention table (mentions checked as the wrong person are not
+    counted). That table was built before the seven people without a mailbox
+    (person_ids 149-155: Fastow, Causey, Glisan, Kopper, McMahon, Watkins, Mintz)
+    were added, so their counts are taken from run_congress_people's list of people
+    named in the documents but missing from the 148, matched by surname.
     """
     with closing(connect()) as conn:
         counts = pd.read_sql("""
@@ -113,7 +122,25 @@ def load_congress_mentions() -> pd.Series:
             WHERE person_id IS NOT NULL AND COALESCE(hand_correct, 1) = 1
             GROUP BY person_id
         """, conn)
-    return counts.set_index("person_id")["mentions"]
+    mentions = counts.set_index("person_id")["mentions"]
+    return pd.concat([mentions, _mentions_without_mailbox()]).groupby(level=0).sum()
+
+
+def _mentions_without_mailbox() -> pd.Series:
+    """Mention counts of the people without a mailbox (person_id > LAST_MAILBOX_ID),
+    matched by surname to run_congress_people's missing_from_148.csv. Empty (with a
+    note) when that file is missing."""
+    if not NAMED_WITHOUT_MAILBOX.exists():
+        print(f"Note: {NAMED_WITHOUT_MAILBOX.name} is missing (run enron.run_congress_people): "
+              "the people without a mailbox count as not named.")
+        return pd.Series(dtype=int)
+    named = pd.read_csv(NAMED_WITHOUT_MAILBOX)
+    named["surname"] = named["name"].str.split().str[-1].str.lower()
+    by_surname = named.groupby("surname")["mentions"].max()
+    people = load_people()
+    extra = people[people.index > LAST_MAILBOX_ID]
+    surnames = extra["full_name"].str.split().str[-1].str.lower()
+    return surnames.map(by_surname).dropna().astype(int).rename("mentions")
 
 
 def load_full_corpus_metrics() -> pd.DataFrame:

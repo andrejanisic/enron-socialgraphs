@@ -1,0 +1,10 @@
+name,check_departments
+East Power,ENA East Power;EWS
+Gas West,ENA Gas West;ENA Gas Texas
+West Power,ENA West Power Real Time;ENA West Power
+Transportation,ETS
+Legal,ENA Legal
+Trading,ENA Gas West;ENA Legal
+Gas East,ENA Gas East
+Finance,ENA Gas Financial
+Regulatory,Regulatory and Government Affairs
