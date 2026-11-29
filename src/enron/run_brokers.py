@@ -29,12 +29,13 @@ import pandas as pd
 from enron import brokers as br
 from enron import communities as cm
 from enron.loaders import load_congress_mentions, load_email_graph, load_people, to_undirected
-from enron.paths import FIGURES_DIR, PROJECT_ROOT, RESULTS_DIR
+from enron.paths import DATA_DIR, FIGURES_DIR, PROJECT_ROOT, RESULTS_DIR
 from enron.plots import plot_named_reach, plot_zp_scatter
 from enron.reporting import fmt_p, md_table
 
 OUT = RESULTS_DIR / "brokers"
 PARTITIONS = RESULTS_DIR / "communities" / "seed_partitions.csv"
+COMMUNITY_NAMES = DATA_DIR / "community_names.csv"   # the same names as fig_communities
 MEASURES = ["P_main", "z_main", "betweenness", "constraint", "effective_size", "strength"]
 MIN_DEGREE = 5
 
@@ -56,9 +57,9 @@ def main():
 
     # data: same graph and the same Louvain runs as Analysis 2
     people = load_people()
-    H, _ = cm.split_isolates(to_undirected(load_email_graph()))
-    partitions = pd.read_csv(PARTITIONS, index_col="person_id")
-    partitions = partitions.loc[sorted(H.nodes())]
+    H, _ = cm.split_isolates(to_undirected(load_email_graph(mailboxes_only=False)))
+    partitions_all = pd.read_csv(PARTITIONS, index_col="person_id")
+    partitions = partitions_all.loc[sorted(H.nodes())]
     mentions = load_congress_mentions()
 
     # 1-2. roles (averaged over runs, and in the main partition) and broker measures
@@ -112,6 +113,9 @@ def main():
     rows = named_ids + hidden
     labels = {i: str(table.at[i, "full_name"]) for i in rows}
     own_shares = pd.Series({i: shares.at[i, main_comm[i]] for i in others.index})
+    in_partition = people.loc[partitions_all.index, ["department"]].assign(
+        community=partitions_all["community"])        # everyone in the communities run, for the names
+    names = cm.group_names(in_partition) | cm.hand_names(in_partition, COMMUNITY_NAMES)
     plot_named_reach(shares.loc[rows].rename(index=labels),
                      own={labels[i]: main_comm[i] for i in rows},
                      P={labels[i]: table.at[i, "P_main"] for i in rows},
@@ -120,7 +124,7 @@ def main():
                      reference={"label": f"Median of {len(others)} others",
                                 "own_share": float(own_shares.median()),
                                 "P": float(others["P_main"].median())},
-                     path_stem=FIGURES_DIR / "fig_named_reach")
+                     path_stem=FIGURES_DIR / "fig_named_reach", group_names=names)
     plot_table = table.rename(columns={"P_w_mean": "P", "P_w_sd": "P_sd",
                                        "z_w_mean": "z", "z_w_sd": "z_sd"})
     plot_zp_scatter(plot_table, FIGURES_DIR / "fig_si_brokers_zp")

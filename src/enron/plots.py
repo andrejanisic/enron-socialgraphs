@@ -1,17 +1,21 @@
 """Figures for the paper. Each function takes analysis results and writes a PNG."""
 
+import textwrap
 from collections import Counter
 from pathlib import Path
 
 import matplotlib
 
 matplotlib.use("Agg")
+import matplotlib.colors
 import matplotlib.patches
+import matplotlib.ticker
 import matplotlib.pyplot as plt
 import networkx as nx
 import numpy as np
 import pandas as pd
 from matplotlib.lines import Line2D
+from matplotlib.transforms import Bbox
 
 # Categorical colours in a fixed order: community 1 always gets the first colour.
 # A 9th community onwards is drawn grey as "other".
@@ -118,6 +122,76 @@ def place_labels(ax, fig, points: dict, texts: dict, fontsize: float = 7) -> Non
         placed.append(best[2])
 
 
+def place_network_labels(ax, fig, points: dict, texts: dict, radii: dict,
+                         fontsize: float = 7.5) -> None:
+    """Name nodes of a network drawing so that names cover neither each other nor any node.
+
+    points: node -> (x, y) in data units; radii: node -> marker radius in points (for
+    every drawn node, labelled or not); texts: node -> name, most important first.
+    Each name is tried on rings of growing distance around its node (12 directions per
+    ring); the first spot that overlaps no earlier name, no node and stays inside the
+    figure is used, otherwise the spot with the least overlap. A short line joins each
+    name to its node. Call after the axes limits and layout are final."""
+    renderer = fig.canvas.get_renderer()
+    px = fig.dpi / 72                                     # pixels per point
+    centre = {n: ax.transData.transform(points[n]) for n in radii}
+    frame = fig.bbox                                      # names may reach past the axes, not the figure
+    angles = [0, 330, 30, 180, 150, 210, 300, 60, 270, 90, 240, 120]   # right first, then left
+    placed = []
+
+    def box_overlap(box):
+        return sum(max(0, min(box.x1, o.x1) - max(box.x0, o.x0)) *
+                   max(0, min(box.y1, o.y1) - max(box.y0, o.y0)) for o in placed)
+
+    def node_overlap(box, own):
+        total = 0.0
+        for n, (cx, cy) in centre.items():
+            if n == own:
+                continue
+            r = (radii[n] + 0.8) * px
+            dx = max(box.x0 - cx, 0, cx - box.x1)
+            dy = max(box.y0 - cy, 0, cy - box.y1)
+            gap = np.hypot(dx, dy)
+            if gap < r:
+                total += (r - gap) * r
+        return total
+
+    def outside(box):
+        return (max(0, frame.x0 - box.x0) + max(0, box.x1 - frame.x1) +
+                max(0, frame.y0 - box.y0) + max(0, box.y1 - frame.y1)) * 50
+
+    for n, text in texts.items():
+        r_own = radii[n]
+        best = None
+        for ring in (6, 11, 18, 27, 38, 51, 66):
+            dist = r_own + ring
+            for a in angles:
+                c, s_ = np.cos(np.radians(a)), np.sin(np.radians(a))
+                ha = "left" if c > 0.3 else "right" if c < -0.3 else "center"
+                va = "bottom" if s_ > 0.3 else "top" if s_ < -0.3 else "center"
+                leader = {"arrowstyle": "-", "lw": 0.6, "color": INK,   # stem from name to node
+                          "shrinkA": 0, "shrinkB": r_own + 0.5}
+                ann = ax.annotate(text, points[n], xytext=(dist * c, dist * s_),
+                                  textcoords="offset points", ha=ha, va=va, fontsize=fontsize,
+                                  color=INK, zorder=6, arrowprops=leader,
+                                  bbox={"boxstyle": "round,pad=0.25", "fc": "white",
+                                        "ec": INK_SECONDARY, "lw": 0.4, "alpha": 0.95})
+                t = ann.get_window_extent(renderer)                    # the text itself
+                pad = (0.25 * fontsize + 1.5) * px                      # its white box + a margin
+                box = Bbox.from_extents(t.x0 - pad, t.y0 - pad, t.x1 + pad, t.y1 + pad)
+                clash = 10 * box_overlap(box) + node_overlap(box, n) + outside(box)
+                score = clash + 0.25 * ring * px      # a farther spot must buy a clear gain
+                if best is None or score < best[0]:
+                    if best is not None:
+                        best[1].remove()
+                    best = (score, ann, box, clash)
+                else:
+                    ann.remove()
+            if best[3] == 0:                          # a clean spot on this ring: stop looking
+                break
+        placed.append(best[2])
+
+
 def plot_community_network(H: nx.Graph, backbone: nx.Graph, members: pd.DataFrame,
                            group_names: dict, path_stem: Path, n_labels: int = 10,
                            seed: int = 42) -> None:
@@ -125,7 +199,8 @@ def plot_community_network(H: nx.Graph, backbone: nx.Graph, members: pd.DataFram
 
     1. backbone first (computed by the caller), 2. layout of the backbone (ForceAtlas2),
     3. colour = community found on the full graph, groups named in the legend,
-    4. size = strength (emails sent and received), 5. the most important people named.
+    4. size = strength (emails sent and received), 5. the most important people named,
+    each on a free spot next to its node (place_network_labels).
 
     members: index = node, columns community, full_name, strength.
     group_names: community number -> short name shown in the legend.
@@ -144,28 +219,41 @@ def plot_community_network(H: nx.Graph, backbone: nx.Graph, members: pd.DataFram
                            width=0.3 + 1.2 * widths / (widths.max() if len(widths) else 1))
 
     order = sorted(members.index, key=lambda n: strength[n])  # big nodes drawn on top
+    area = {n: 12 + 260 * np.sqrt(strength[n] / smax) for n in order}   # marker area, points^2
     ax.scatter([pos[n][0] for n in order], [pos[n][1] for n in order],
-               s=[12 + 260 * np.sqrt(strength[n] / smax) for n in order],
-               c=[colour[comm_of[n]] for n in order],
+               s=[area[n] for n in order], c=[colour[comm_of[n]] for n in order],
                edgecolors="white", linewidths=0.8, zorder=3)
-
-    top = members["strength"].nlargest(n_labels).index
-    place_labels(ax, fig, pos, {n: str(members.at[n, "full_name"]) for n in top})
+    xs, ys = np.array([p[0] for p in pos.values()]), np.array([p[1] for p in pos.values()])
+    pad_x, pad_y = 0.06 * np.ptp(xs), 0.06 * np.ptp(ys)
+    ax.set_xlim(xs.min() - pad_x, xs.max() + pad_x)          # fixed, so names can be placed
+    ax.set_ylim(ys.min() - pad_y, ys.max() + pad_y)
 
     handles = [Line2D([], [], marker="o", ls="", markersize=7, markerfacecolor=colour[c],
                       markeredgecolor="white",
                       label=f"C{c} {group_names.get(c, '')} ({sizes[c]})".replace("  ", " "))
                for c in sorted(sizes) if c <= len(PALETTE)]
-    n_other = sum(v for c, v in sizes.items() if c > len(PALETTE))
-    if n_other:
+    beyond = sorted(c for c in sizes if c > len(PALETTE))   # communities past the 8 colours: grey
+    if len(beyond) == 1:                                     # just one: grey, but named like the others
+        c = beyond[0]
         handles.append(Line2D([], [], marker="o", ls="", markersize=7,
                               markerfacecolor=OTHER_GREY, markeredgecolor="white",
-                              label=f"Other ({n_other})"))
+                              label=f"C{c} {group_names.get(c, '')} ({sizes[c]})".replace("  ", " ")))
+    elif beyond:
+        handles.append(Line2D([], [], marker="o", ls="", markersize=7,
+                              markerfacecolor=OTHER_GREY, markeredgecolor="white",
+                              label=f"Other ({sum(sizes[c] for c in beyond)})"))
     ax.legend(handles=handles, title="Community (people)", loc="upper center",
               bbox_to_anchor=(0.5, 0.0), ncol=2, frameon=False, fontsize=7.5,
               title_fontsize=8, columnspacing=1.5)
     ax.set_axis_off()
     fig.tight_layout()
+
+    # names last, once the layout is final: on free spots, off the nodes, with leader lines
+    top = members["strength"].nlargest(n_labels).index
+    radii = {n: np.sqrt(area[n]) / 2 + 0.6 for n in order}   # marker radius in points (+ edge)
+    ax.scatter([pos[n][0] for n in top], [pos[n][1] for n in top], s=[area[n] for n in top],
+               facecolors="none", edgecolors=INK, linewidths=1.0, zorder=4)   # named nodes outlined
+    place_network_labels(ax, fig, pos, {n: str(members.at[n, "full_name"]) for n in top}, radii)
     save(fig, path_stem)
 
 
@@ -307,7 +395,7 @@ def plot_mixing_matrix(ratio: pd.DataFrame, path_stem: Path) -> None:
 
 # ------------------------------------------------ 2a: named people's reach ---
 def plot_named_reach(shares: pd.DataFrame, own: dict, P: dict, groups: list,
-                     reference: dict, path_stem: Path) -> None:
+                     reference: dict, path_stem: Path, group_names: dict | None = None) -> None:
     """Where selected people send their email: one 100% bar per person.
 
     shares: rows = people (labels), columns = community numbers, values = share
@@ -317,6 +405,7 @@ def plot_named_reach(shares: pd.DataFrame, own: dict, P: dict, groups: list,
     reference: {"label", "own_share", "P"} for a grey reference bar (e.g. the
     median of everyone else), drawn last under the heading "Everyone else".
     Own community first, outlined; segments of 12% or more are labelled.
+    group_names: community number -> name for the legend ("C1 East Power").
     """
     from matplotlib.patches import Patch
     comms = list(shares.columns)
@@ -374,9 +463,11 @@ def plot_named_reach(shares: pd.DataFrame, own: dict, P: dict, groups: list,
     for side in ["top", "right", "left"]:
         ax.spines[side].set_visible(False)
     ax.spines["bottom"].set_linewidth(0.4)
-    ax.legend(handles=[Patch(color=colour[c], label=f"C{c}") for c in comms], ncol=len(comms),
-              loc="lower center", bbox_to_anchor=(0.45, 1.0), frameon=False,
-              fontsize=REPORT_FONT - 1, handlelength=0.9, columnspacing=0.7, handletextpad=0.3)
+    names = group_names or {}
+    ax.legend(handles=[Patch(color=colour[c], label=f"C{c} {names.get(c, '')}".strip()) for c in comms],
+              ncol=3 if names else len(comms), loc="lower center", bbox_to_anchor=(0.45, 1.0),
+              frameon=False, fontsize=REPORT_FONT - 1, handlelength=0.9, columnspacing=0.9,
+              handletextpad=0.3)
     fig.tight_layout(pad=0.3)
     save(fig, path_stem)
 
@@ -660,4 +751,263 @@ def plot_send_receive(table: pd.DataFrame, path_stem: Path, n_labels: int = 8) -
     ax.text(lim[1] / 1.4, 1.4, "receives more\nthan sends", ha="right", va="bottom",
             fontsize=REPORT_FONT - 1, color=GREY_DARK)
     _plain(ax)
+    save(fig, path_stem)
+
+
+# ------------------------------------- Congress texts: words and topics ---
+TEXT_BLUE = PALETTE[0]
+# Sequential scale for shares: near-white to dark blue (one hue, light = small)
+SHARE_CMAP = matplotlib.colors.LinearSegmentedColormap.from_list(
+    "share_blue", ["#f4f8fd", "#8fb8ea", TEXT_BLUE, "#123f78"])
+
+def plot_zipf(counts: pd.Series, slope: float, path_stem: Path, anchor: int = 10) -> None:
+    """Rank-frequency plot of all words on log-log axes, with a line of slope -1
+    through the word at rank `anchor` (where the slope fit starts) for reference."""
+    ranks = np.arange(1, len(counts) + 1)
+    fig, ax = plt.subplots(figsize=(3.0, 2.4))
+    ax.loglog(ranks, counts.to_numpy(), color=TEXT_BLUE, lw=1.2)
+    ax.loglog(ranks, counts.iloc[anchor - 1] * anchor / ranks, color=GREY_MID, lw=0.8, ls="--")
+    ax.set_xlabel("Rank of word", fontsize=REPORT_FONT)
+    ax.set_ylabel("Count", fontsize=REPORT_FONT)
+    ax.text(0.97, 0.95, f"slope {slope:.2f} (ranks 10–1,000)\ndashed: slope −1", transform=ax.transAxes,
+            ha="right", va="top", fontsize=REPORT_FONT - 1, color=GREY_DARK)
+    _plain(ax)
+    save(fig, path_stem)
+
+
+def plot_topics_by_document(shares: pd.DataFrame, doc_labels: list, topic_labels: list,
+                            path_stem: Path) -> None:
+    """Share of each document's text on each topic (rows sum to 100%); darker blue = larger.
+
+    shares: rows = documents (in display order), columns = topics, values 0-1.
+    """
+    d, k = shares.shape
+    fig, ax = plt.subplots(figsize=(2.4 + 0.4 * k, 0.9 + 0.22 * d))
+    top = float(shares.to_numpy().max())
+    for i in range(d):
+        for j in range(k):
+            v = shares.iat[i, j]
+            ax.add_patch(plt.Rectangle((j - 0.5, i - 0.5), 1, 1, lw=0.6, ec="white",
+                                       color=SHARE_CMAP(v / top)))
+            ax.text(j, i, f"{100 * v:.0f}", ha="center", va="center", fontsize=REPORT_FONT - 1.5,
+                    color="white" if v / top > 0.55 else INK)
+    ax.set_xlim(-0.5, k - 0.5)
+    ax.set_ylim(d - 0.5, -0.5)
+    ax.set_xticks(range(k))
+    ax.set_xticklabels(topic_labels, rotation=40, ha="left", fontsize=REPORT_FONT - 1.5)
+    ax.xaxis.set_ticks_position("top")
+    ax.set_yticks(range(d))
+    ax.set_yticklabels(doc_labels, fontsize=REPORT_FONT - 1.5)
+    ax.tick_params(length=0, pad=2)
+    for sp in ax.spines.values():
+        sp.set_visible(False)
+    ax.set_xlabel("Share of each document's text on each topic (%)", fontsize=REPORT_FONT - 1)
+    save(fig, path_stem)
+
+
+# ------------------------------------------- emails against the Congress themes ---
+CONGRESS_COLOUR, EMAIL_COLOUR = PALETTE[0], PALETTE[1]
+
+
+def _share_label(value: float, n: int | None = None) -> str:
+    """A share in % as printed next to a bar: 'none' when no text has the theme,
+    '<0.1%' below 0.05, one decimal below 1, whole numbers above (rounded half up)."""
+    from decimal import Decimal, ROUND_HALF_UP
+    if n == 0 or value == 0:
+        return "none"
+    if value < 0.05:
+        return "<0.1%"
+    step = "0.1" if value < 1 else "1"
+    rounded = Decimal(str(value)).quantize(Decimal(step), rounding=ROUND_HALF_UP)
+    return f"{rounded}%"
+
+
+def plot_theme_shares(shares: pd.DataFrame, path_stem: Path,
+                      exception: str = "Energy trading and power markets") -> None:
+    """How often each theme appears in Congress's passages and in the employees' emails:
+    two horizontal bars per theme (Congress, emails) on one percentage scale, with the
+    value printed at the end of each bar.
+
+    shares: index = theme names (as in data/themes.csv), columns congress and emails
+    (% of texts with the theme) and n_emails (emails tagged). The finance themes come
+    first, largest share in Congress on top; `exception` (the one theme the emails
+    share) is last and in bold.
+    """
+    finance = shares.drop(index=exception).sort_values("congress", ascending=False)
+    rows = list(finance.index) + [exception]
+    y = np.arange(len(rows))[::-1].astype(float)
+    h = 0.38
+    fig, ax = plt.subplots(figsize=(4.2, 3.6))
+    congress = shares.loc[rows, "congress"].to_numpy()
+    emails = shares.loc[rows, "emails"].to_numpy()
+    n_emails = shares.loc[rows, "n_emails"].astype(int).to_numpy()
+    ax.barh(y + h / 2, congress, h, color=CONGRESS_COLOUR, label="Congress passages")
+    ax.barh(y - h / 2, emails, h, color=EMAIL_COLOUR, label="Employees' emails")
+    for yi, c, e, n in zip(y, congress, emails, n_emails):
+        ax.text(c + 0.5, yi + h / 2, _share_label(c), va="center", fontsize=REPORT_FONT - 1, color=INK)
+        ax.text(e + 0.5, yi - h / 2, _share_label(e, n), va="center", fontsize=REPORT_FONT - 1, color=INK)
+    ax.set_yticks(y, [textwrap.fill(r, 30) for r in rows], fontsize=REPORT_FONT)
+    ax.get_yticklabels()[-1].set_fontweight("bold")
+    ax.get_yticklabels()[-1].set_color(INK)
+    ax.set_xlim(0, max(congress.max(), emails.max()) * 1.12)
+    ax.set_xlabel("Share of texts with the theme (%)", fontsize=REPORT_FONT)
+    ax.tick_params(axis="x", labelsize=REPORT_FONT - 1)
+    ax.tick_params(axis="y", length=0)
+    for side in ["top", "right"]:
+        ax.spines[side].set_visible(False)
+    ax.legend(frameon=False, loc="lower right", fontsize=REPORT_FONT)
+    fig.tight_layout()
+    save(fig, path_stem)
+
+
+def _bbox(artist, fig):
+    """An artist's extent in figure coordinates (0-1), labels included."""
+    renderer = fig.canvas.get_renderer()
+    return artist.get_tightbbox(renderer).transformed(fig.transFigure.inverted())
+
+
+def plot_typical_words(words: pd.DataFrame, n: int, min_count: int, forms: dict, glossary: dict,
+                       path_stem: Path) -> None:
+    """The `n` words most typical of each text: how many times more often (per 10,000
+    words) one text uses them than the other. Words need `min_count` uses in the text
+    they are typical of. words: from enron.text.compare_rates with A = Congress;
+    forms: lowercased word -> how it is written; glossary: lowercased word -> meaning,
+    listed under each panel for the words shown there.
+
+    The glossary is placed from the measured size of the drawn chart and wrapped to
+    the width available, so the two columns never overlap each other or the axes.
+    """
+    congress = words[words["count_a"] >= min_count].head(n)
+    emails = words[words["count_b"] >= min_count].tail(n).iloc[::-1]
+    fig, axes = plt.subplots(1, 2, figsize=(7.0, 0.6 + 0.17 * n), gridspec_kw={"wspace": 0.55})
+    sides = [(congress, CONGRESS_COLOUR, "Typical of Congress", 1),
+             (emails, EMAIL_COLOUR, "Typical of the emails", -1)]
+    for ax, (side, colour, title, sign) in zip(axes, sides):
+        ratio = 2 ** (sign * side["log2_ratio"])
+        y = np.arange(len(side))
+        ax.barh(y, ratio, height=0.65, color=colour, left=0)
+        ax.set_xscale("log")
+        ax.set_xlim(1, 10 ** np.ceil(np.log10(ratio.max())))
+        ax.xaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v:g}×"))
+        ax.xaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
+        ax.set_yticks(y)
+        ax.set_yticklabels([forms.get(w, w) for w in side["word"]], fontsize=REPORT_FONT - 1)
+        ax.invert_yaxis()
+        ax.set_title(title, fontsize=REPORT_FONT, loc="left", color=colour)
+        ax.set_xlabel("Times more often (per 10,000 words)", fontsize=REPORT_FONT - 1)
+        _plain(ax)
+        ax.tick_params(axis="y", length=0)
+
+    # glossary: one column under each chart, starting where its tick labels start
+    fig.canvas.draw()
+    boxes = [_bbox(ax, fig) for ax in axes]
+    top = min(b.y0 for b in boxes) - 0.04
+    gap = 0.02
+    columns = [(boxes[0].x0, boxes[1].x0 - gap), (boxes[1].x0, 1.0)]
+    size = REPORT_FONT - 1.5
+    char_width = 0.55 * size / 72 / fig.get_figwidth()       # average character, in figure units
+    entries = [[f"{forms.get(w, w)}: {glossary[w]}" for w in side["word"] if w in glossary]
+               for side, *_ in sides]
+    texts = []
+    for (left, right), lines in zip(columns, entries):
+        width = max(20, int((right - left) / char_width))
+        while True:
+            body = "\n".join(textwrap.fill(line, width=width, subsequent_indent="   ") for line in lines)
+            text = fig.text(left, top, body, va="top", ha="left", fontsize=size,
+                            color=INK_SECONDARY, linespacing=1.35)
+            fig.canvas.draw()
+            if _bbox(text, fig).x1 <= right or width <= 20:
+                break
+            text.remove()                       # too wide: wrap narrower and try again
+            width -= 4
+        texts.append(text)
+    save(fig, path_stem)
+
+
+# ------------------------------------------------- who wrote, who received ---
+PERSON_GROUPS = ["Named by Congress", "Central core", "Brokers", "Others"]
+GROUP_COLOURS = {"Named by Congress": PALETTE[7], "Central core": PALETTE[0],
+                 "Brokers": PALETTE[2], "Others": "#6b6a65"}
+SIDES = [("written", "Who wrote them"), ("received", "Who received them")]
+
+
+def plot_group_chance(tests: pd.DataFrame, path_stem: Path) -> None:
+    """Congress-theme emails written and received by each group (dot) against the
+    range expected by chance (grey bar: middle 95% of the shuffles; tick: mean).
+
+    tests: from enron.email_people.group_test for one theme, with columns side,
+    group, observed, expected, chance_low, chance_high.
+    """
+    fig, axes = plt.subplots(1, 2, figsize=(6.8, 2.3), sharey=True)
+    y = np.arange(len(PERSON_GROUPS))
+    for ax, (side, title) in zip(axes, SIDES):
+        data = tests[tests["side"] == side].set_index("group").reindex(PERSON_GROUPS)
+        for i, (group, row) in enumerate(data.iterrows()):
+            ax.plot([row.chance_low, row.chance_high], [i, i], color=OTHER_GREY, lw=5,
+                    solid_capstyle="round", zorder=1)
+            ax.plot([row.expected], [i], "|", color=INK_SECONDARY, ms=9, zorder=2)
+            ax.scatter([row.observed], [i], s=38, color=GROUP_COLOURS[group], zorder=3,
+                       edgecolor="white", linewidth=0.8)
+            label = f"{row.observed:.0f}" if side == "written" else f"{row.observed:.1f}"
+            ax.text(row.observed, i - 0.32, label, ha="center", fontsize=REPORT_FONT - 1.5, color=INK)
+        ax.set_yticks(y)
+        ax.set_yticklabels(PERSON_GROUPS, fontsize=REPORT_FONT)
+        ax.set_ylim(len(PERSON_GROUPS) - 0.4, -0.6)
+        ax.set_title(title, fontsize=REPORT_FONT + 0.5, color=INK)
+        ax.set_xlabel("Congress-theme emails" + (" (weighted by recipients)" if side == "received" else ""),
+                      fontsize=REPORT_FONT - 0.5)
+        ax.set_xlim(left=min(0, ax.get_xlim()[0]))
+        _plain(ax)
+        ax.tick_params(axis="y", length=0)
+    fig.text(0.99, -0.05, "Dot = observed. Grey bar = range expected by chance (middle 95% of the "
+             "shuffles), tick = its mean.", ha="right", fontsize=REPORT_FONT - 1.5, color=INK_SECONDARY)
+    fig.tight_layout()
+    save(fig, path_stem)
+
+
+def plot_group_ratio(tests: pd.DataFrame, path_stem: Path) -> None:
+    """Observed / expected (log scale) emails written and received by each group, for
+    the Congress themes and, as a contrast, the energy theme. Labels: observed vs
+    expected for the Congress themes, the ratio for energy; * = p < 0.05.
+
+    tests: from enron.email_people.group_test, with a `theme` column whose values
+    start with "Congress" and "Energy".
+    """
+    themes = [("Congress", "Congress themes", PALETTE[0], -0.19), ("Energy", "Energy", PALETTE[1], 0.19)]
+    fig, axes = plt.subplots(1, 2, figsize=(7.2, 2.7), sharey=True)
+    y = np.arange(len(PERSON_GROUPS))
+    for ax, (side, title) in zip(axes, SIDES):
+        for prefix, label, colour, offset in themes:
+            data = tests[tests["theme"].str.startswith(prefix) & (tests["side"] == side)] \
+                .set_index("group").reindex(PERSON_GROUPS)
+            log_ratio = np.log2(data["ratio"].clip(lower=1 / 16).to_numpy())
+            ax.barh(y + offset, log_ratio, height=0.36, color=colour, label=label, zorder=2)
+            for yi, x, (_, row) in zip(y, log_ratio, data.iterrows()):
+                if prefix == "Congress":
+                    text = (f"{row.observed:.0f} vs {row.expected:.0f}" if side == "written"
+                            else f"{row.observed:.1f} vs {row.expected:.1f}")
+                else:
+                    text = f"×{row.ratio:.2f}"
+                if min(row.p_high, row.p_low) < 0.05:
+                    text += " *"
+                ax.text(x + (0.08 if x >= 0 else -0.08), yi + offset, text, va="center",
+                        ha="left" if x >= 0 else "right", fontsize=REPORT_FONT - 1.5, color=INK)
+        ax.axvline(0, color=INK, lw=0.8, zorder=3)
+        ticks = [-2, -1, 0, 1, 2]
+        ax.set_xticks(ticks)
+        ax.set_xticklabels([f"÷{2 ** -t}" if t < 0 else f"{2 ** t}×" for t in ticks],
+                           fontsize=REPORT_FONT - 1)
+        ax.set_xlim(-3.4, 3.0)
+        ax.set_title(title, fontsize=REPORT_FONT + 0.5, color=INK)
+        ax.set_xlabel("Observed ÷ expected by chance (log scale)", fontsize=REPORT_FONT - 0.5)
+        _plain(ax)
+        ax.tick_params(axis="y", length=0)
+    axes[0].set_yticks(y)
+    axes[0].set_yticklabels(PERSON_GROUPS, fontsize=REPORT_FONT)
+    axes[0].set_ylim(len(PERSON_GROUPS) - 0.5, -0.5)          # first group at the top
+    axes[0].legend(frameon=False, fontsize=REPORT_FONT - 1, loc="lower left",
+                   bbox_to_anchor=(0, 1.08), ncol=2)
+    fig.text(0.99, -0.04, "Labels: emails observed vs expected (Congress themes), ratio (energy); "
+             "* p < 0.05", ha="right", fontsize=REPORT_FONT - 1.5, color=INK_SECONDARY)
+    fig.tight_layout()
     save(fig, path_stem)

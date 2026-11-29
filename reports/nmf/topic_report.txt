@@ -1,0 +1,261 @@
+ENRON GLOBAL NMF TOPIC MODEL
+=================================================================
+Topics: 15
+Usable emails: 12,865
+Reconstruction error: 109.5775
+Iterations: 107
+
+=================================================================
+TOPIC 0
+-----------------------------------------------------------------
+Terms: power, california, state, energy, say, market, utility, rate, price, cost, davis, ferc, electricity, commission, customer
+Representative emails:
+  Email 12542 | dasovich-j | community=9 | score=0.125
+  State's Outlays for Electricity May Be Hard to Recover Without a Rate Hike By REBECCA SMITH, MITCHEL BENSON and JOHN R. EMSHWILLER Staff Reporters of THE WALL STREET JOURNAL SACRAMENTO, Calif. -- Earlier this year, Gov. Gray Davis made what may be the biggest bet in the history of the nation's bigge
+  Email 14229 | dasovich-j | community=9 | score=0.118
+  Deregulation: `Conspiracy of Incompetence' Even if energy prices are being manipulated, it may not be illegal  David Lazarus, Chronicle Staff Writer STATE -- Profit-hungry power companies may be manipulating California's electricity prices, industry insiders say, but the attorney general will have a
+  Email 12962 | dasovich-j | community=9 | score=0.117
+  FYI.  Appears that the two sides may be crawling toward renegotiation.  Best, Jeff  Battle lines drawn over long-term power deals SD Union Tribune, 10.07.01 In a perverse sign that normalcy is returning, the state's power crisis roared back to life last week with the California Public Utilities Comm
+  Email 12442 | dasovich-j | community=9 | score=0.114
+  		 To: Jeff Dasovich/NA/Enron@Enron, Christopher F Calger/PDX/ECT@ECT 		 cc: 		 Subject: La times  Long article...Mentions Calpine offering 1000 MW at slightly higher than 5.5 cents/kwh.   		 cc: 		 Subject: La times  Tuesday, February 6, 2001 |  </cgi-bin/print.cgi> Print this story </cgi-bin/print
+  Email 12502 | dasovich-j | community=9 | score=0.114
+  FYI.  Per our call today, some press from Saturday referencing PG&E's opposition to having Comrade Davis buy its Tx assets.  Power-Lines Deal Davis, Edison come to terms but PG&E remains a balky holdout Lynda Gledhill, Chronicle Sacramento Bureau Saturday,?February 24, 2001 ,2001 San Francisco Chron
+
+=================================================================
+TOPIC 1
+-----------------------------------------------------------------
+Terms: response, eol, credit, eol credit, eol response, credit eol, attach credit, response find, response regard, find attach, regard, credit response, find, regard molly, molly
+Representative emails:
+  Email 8650 | jones-t | community=5 | score=0.294
+  Subject: EOL Credit Responses 2/17  Please find attached Credit's EOL responses for 2/17/00.  Regards Molly
+  Email 8630 | jones-t | community=5 | score=0.294
+  Subject: EOL Credit Responses 2/3  Please find attached Credit's EOL responses for 2/3/00.  Regards Molly
+  Email 7514 | jones-t | community=5 | score=0.294
+  Subject: EOL Credit Responses 3/16  Please find attached Credit's EOL responses for 3/16/00.  Regards, Molly
+  Email 7582 | jones-t | community=5 | score=0.294
+  Subject: EOL Credit Responses 3/28  Please find attached Credit's EOL responses for 3/28/00  Regards Molly
+  Email 8560 | jones-t | community=5 | score=0.294
+  Subject: EOL Credit Responses 12/15  Please find attached Credit's EOL responses for 12/15.  Regards Molly
+
+=================================================================
+TOPIC 2
+-----------------------------------------------------------------
+Terms: master, master agreement, agreement, corp, north america, america, america corp, north, entity, execute, isda master, isda, entity north, receive, receive execute
+Representative emails:
+  Email 7720 | panus-s, phanis-s | community=5 | score=0.304
+  We have received an executed financial Master Agreement:  Type of Contract:  ISDA Master Agreement (Multicurrency-Cross Border)  Effective Date:   May 15, 2001  Enron Entity:   Enron North America Corp.  Counterparty:   Sequa Corporation  Transactions Covered:  Approved for all products with the exc
+  Email 7566 | panus-s, phanis-s | community=5 | score=0.301
+  We have received an executed Master Agreement:  Type of Contract:  ISDA Master Agreement (Multicurrency-Cross Border)  Effective Date:   February 22, 2001  Enron Entity:   Enron North America Corp.  Counterparty:   Grupo IMSA, S.A. de C.V.  Transactions Covered:  Approved for all products with the e
+  Email 8334 | panus-s, phanis-s | community=5 | score=0.298
+  We have received an executed Master Agreement:  Type of Contract:  ISDA Master Agreement (Multicurrency-Cross Border)  Effective Date:   June 9, 2000  Enron Entity:   Enron North America Corp.  Counterparty:   Voest-Alpine Intertrading U.S.A., Inc.  Transactions Covered:  Approved for all products w
+  Email 7742 | panus-s, phanis-s | community=5 | score=0.296
+  We have received an executed financial master agreement:  We have received an executed financial Master Agreement:  Type of Contract:  ISDA Master Agreement (Multicurrency-Cross Border)  Effective Date:   May 17, 2001  Enron Entity:   Enron North America Corp.  Counterparty:   FirstEnergy Services C
+  Email 7713 | panus-s, phanis-s | community=5 | score=0.296
+  We have received an executed financial Master Agreement:  Type of Contract:  ISDA Master Agreement (Multicurrency-Cross Border)  Effective Date:   March 26, 2001  Enron Entity:   Enron North America Corp.  Counterparty:   Engage Energy America LLC  Transactions Covered:  Approved for all products wi
+
+=================================================================
+TOPIC 3
+-----------------------------------------------------------------
+Terms: mmbtu, delivery, capacity mmbtu, mmbtu delivery, delivery mmbtu, average, capacity, san juan, juan, california mmbtu, large pkg, pkg, delivery california, average delivery, tw
+Representative emails:
+  Email 6256 | lokay-m | community=4 | score=0.329
+  Transwestern's average deliveries to California were 1075 MMBtu/d (99%), with San Juan lateral throughput at 716 MMBtu/d and Rio Puerco at 7 MMBtu/d.  Total East deliveries averaged 261 MMBtu/d.  El Paso's average deliveries to California were 2396 MMBtu/d (82%) : - PG&ETop, capacity of 1140 MMBtu/d
+  Email 6253 | lokay-m | community=4 | score=0.329
+  Transwestern's average deliveries to California were 1112 MMBtu/d (102%), with San Juan lateral throughput at 825 MMBtu/d and Rio Puerco at 0 MMBtu/d.  Total East deliveries averaged 310 MMBtu/d.  El Paso's average deliveries to California were 2274 MMBtu/d (78%) : - PG&ETop, capacity of 1140 MMBtu/
+  Email 6247 | lokay-m | community=4 | score=0.328
+  Transwestern's average deliveries to California were 856 MMBtu/d (78%), with San Juan lateral throughput at 783 MMBtu/d and Rio Puerco at 17 MMBtu/d.  Total East deliveries averaged 564 MMBtu/d.  El Paso's average deliveries to California were 2299 MMBtu/d (78%) : - PG&ETop, capacity of 1140 MMBtu/d
+  Email 6239 | lokay-m | community=4 | score=0.328
+  Transwestern's average deliveries to California were 949 MMBtu/d (87%), with San Juan lateral throughput at 853 MMBtu/d and Rio Puerco at 30 MMBtu/d.  Total East deliveries averaged 483 MMBtu/d.  El Paso's average deliveries to California were 2310 MMBtu/d (79%) : - PG&ETop, capacity of 1140 MMBtu/d
+  Email 6333 | lokay-m | community=4 | score=0.327
+  Transwestern's average deliveries to California were 1010 MMBtu/d (93%), with San Juan lateral throughput at 791 MMBtu/d.  Total East deliveries averaged 437 MMBtu/d.  El Paso's average deliveries to California were 2266 MMBtu/d (85%): - PG&ETop, capacity of 1140 MMBtu/d, deliveries of 784 MMBtu/d (
+
+=================================================================
+TOPIC 4
+-----------------------------------------------------------------
+Terms: global, europe global, eol, eol approval, europe, global contract, approval, approval attach, contract facility, contract, facility europe, facility, counterparty stephanie, global counterparty, stephanie eol
+Representative emails:
+  Email 8678 | jones-t | community=5 | score=0.320
+  Global Contracts and Facilities, Enron Europe Global CounterParty, Stephanie 		 cc: 		 Subject: EOL Approvals, 1/3/01
+  Email 8415 | jones-t | community=5 | score=0.320
+  Global Contracts and Facilities, Enron Europe Global CounterParty, Stephanie 		 cc: 		 Subject: EOL 10/31/00  Here are the approvals for 10/31/00
+  Email 8408 | jones-t | community=5 | score=0.320
+  Global Contracts and Facilities, Enron Europe Global CounterParty, Stephanie 		 cc: 		 Subject: EOL 10/30/00  Here are the approvals for 10/30/00
+  Email 8112 | jones-t | community=5 | score=0.320
+  Global Contracts and Facilities, Enron Europe Global CounterParty, Stephanie 		 cc: 		 Subject: Re: EOL Credit Responses 07/31/00  The EOL approvals are attached below. 
+  Email 8114 | jones-t | community=5 | score=0.320
+  Global Contracts and Facilities, Enron Europe Global CounterParty, Stephanie 		 cc: 		 Subject: Re: EOL Credit Responses 08/02/00  The EOL approvals for 08/02/00 are attached below.
+
+=================================================================
+TOPIC 5
+-----------------------------------------------------------------
+Terms: know, let, let know, know question, question, know need, want, need, like, game, help, try, know want, know help, let discuss
+Representative emails:
+  Email 10900 | geaccone-t | community=4 | score=0.337
+  Let me know if ICan do anything -------------------------- 
+  Email 532 | williams-w3 | community=3 | score=0.255
+  Let me know if you have any questions.
+  Email 4763 | nemec-g | community=6 | score=0.255
+  Let me know if you have any questions.
+  Email 9490 | heard-m | community=5 | score=0.237
+  Let me know if you need anything else.
+  Email 10138 | love-p | community=2 | score=0.218
+  Let O'Neal know if you will be in or out so that we can get some fillers. PL
+
+=================================================================
+TOPIC 6
+-----------------------------------------------------------------
+Terms: attach, draft, send, agreement, review, comment, master, mark, letter, revise, isda, list, sara, document, copy
+Representative emails:
+  Email 9503 | geaccone-t | community=4 | score=0.195
+  Please see attached.
+  Email 11590 | ybarbo-p | community=4 | score=0.195
+  see attached
+  Email 5141 | nemec-g | community=6 | score=0.195
+  Please see attached.
+  Email 9725 | hain-m | community=9 | score=0.195
+  See attached.
+  Email 4182 | rapp-b | community=4 | score=0.195
+  Please see attached.
+
+=================================================================
+TOPIC 7
+-----------------------------------------------------------------
+Terms: meeting, office, monday, today, discuss, attend, tomorrow, friday, plan, morning, meet, week, mark, phone, steve
+Representative emails:
+  Email 10284 | gilbertsmith-d | community=1 | score=0.130
+  when is the meeting?
+  Email 9793 | sanders-r | community=1 | score=0.130
+  The meeting is in 3321.
+  Email 1022 | watson-k | community=4 | score=0.104
+  Steve,  I will plan to attend this meeting.  K
+  Email 13757 | beck-s | community=1 | score=0.098
+  As discussed yesterday, we will have a 5:00 pm meeting daily to update you on details regarding the merger.   We will begin this meeting today, Novmeber 13, and will continue this as long as you find it useful.  The meeting will be held each day in ECS 04075 (same conference room that we were in on 
+  Email 861 | watson-k | community=4 | score=0.090
+  Steve,  I will be attending this meeting.  You are welcome to join in on the call if you like.  Thanks, K
+
+=================================================================
+TOPIC 8
+-----------------------------------------------------------------
+Terms: yes, tonight, fine, hear, michelle, rick, yes need, correct, wait, time, nice, monday, money, set, available
+Representative emails:
+  Email 6929 | kitchen-l | community=1 | score=0.409
+  Yes
+  Email 9232 | horton-s | community=4 | score=0.409
+  Yes
+  Email 12273 | badeer-r | community=9 | score=0.409
+  yes
+  Email 3349 | may-l | community=8 | score=0.409
+  yes
+  Email 6765 | kitchen-l | community=1 | score=0.409
+  Yes
+
+=================================================================
+TOPIC 9
+-----------------------------------------------------------------
+Terms: good, look, look good, sound, sound good, like, fine, look like, lindy, look fine, great, good luck, luck, well, look forward
+Representative emails:
+  Email 12583 | shapiro-r | community=9 | score=0.322
+  Looks good.
+  Email 834 | rapp-b | community=4 | score=0.322
+  Kim,  	Looks good to me.
+  Email 12588 | shapiro-r | community=9 | score=0.322
+  Looks good to go.
+  Email 6134 | lokey-t | community=4 | score=0.322
+  Looks good.
+  Email 9323 | hodge-j | community=5 | score=0.322
+  This looks good to me.  Jeff
+
+=================================================================
+TOPIC 10
+-----------------------------------------------------------------
+Terms: ok, fine, sorry, guess, tomorrow, hope, look ok, check, position, thing, read, sure, today, hope thing, kk
+Representative emails:
+  Email 13158 | crandell-s | community=3 | score=0.410
+  The 24-26 is OK with me.
+  Email 13263 | horton-s | community=4 | score=0.410
+  OK
+  Email 11565 | harris-s | community=4 | score=0.410
+  Ok -------------------------- 
+  Email 11539 | harris-s | community=4 | score=0.410
+  ok
+  Email 10852 | hayslett-r | community=4 | score=0.410
+  ?  OK?
+
+=================================================================
+TOPIC 11
+-----------------------------------------------------------------
+Terms: jim, want, rick, info, talk, voice, sure, jim steffe, discuss, steffe, thought, issue, budget, ferc, lot
+Representative emails:
+  Email 11630 | derrick-j | community=1 | score=0.320
+  FYI. Jim
+  Email 1927 | steffes-j | community=9 | score=0.320
+  Please do.  Jim
+  Email 13025 | dasovich-j | community=9 | score=0.320
+  Jim: FYI.
+  Email 239 | williams-w3 | community=3 | score=0.320
+  Dammit Jim....
+  Email 12600 | steffes-j | community=9 | score=0.281
+  Do you want to do this?  Jim
+
+=================================================================
+TOPIC 12
+-----------------------------------------------------------------
+Terms: think, get, guy, want, go, talk, come, like, help, thing, try, think need, sure, people, love
+Representative emails:
+  Email 6912 | kitchen-l | community=1 | score=0.421
+  Thanks  I think they're behind us.
+  Email 3411 | scott-s | community=2 | score=0.421
+  sscott5_2000...i think
+  Email 14427 | arnold-j | community=8 | score=0.421
+  me thinks so
+  Email 10977 | geaccone-t | community=4 | score=0.421
+  What do you think?
+  Email 3719 | scholtes-d | community=3 | score=0.421
+  What do you think?
+
+=================================================================
+TOPIC 13
+-----------------------------------------------------------------
+Terms: work, group, phone, work today, net work, bill, week, go, wanna, well, great, net, work well, llc, currently work
+Representative emails:
+  Email 14513 | arnold-j | community=8 | score=0.420
+  wed after work  what's in it for us?
+  Email 6944 | kitchen-l | community=1 | score=0.420
+  That works.
+  Email 9815 | haedicke-m | community=1 | score=0.420
+  I am working on it
+  Email 6536 | lenhart-m | community=2 | score=0.420
+  it works.  thanks again.
+  Email 13317 | cash-m | community=1 | score=0.420
+  I'm working on it.
+
+=================================================================
+TOPIC 14
+-----------------------------------------------------------------
+Terms: deal, need, book, day, change, gas, trade, check, desk, volume, sell, price, time, question, mw
+Representative emails:
+  Email 9049 | hyvl-d | community=6 | score=0.164
+  Not my deal......
+  Email 11205 | forney-j | community=1 | score=0.122
+  A reminder,   I am 55 mws long for hours 23 & 24 today.   This has been scheduled into the North Zone.    If you sell make sure that you cut the Enpower deal and make the appropriate entries in the Portal.   Enpwr deal   834600   is the sale to North Zone.  The Ercot Asset desk is long 5 mw's  for t
+  Email 3892 | forney-j | community=1 | score=0.122
+  A reminder,   I am 55 mws long for hours 23 & 24 today.   This has been scheduled into the North Zone.    If you sell make sure that you cut the Enpower deal and make the appropriate entries in the Portal.   Enpwr deal   834600   is the sale to North Zone.  The Ercot Asset desk is long 5 mw's  for t
+  Email 10465 | keiser-k | community=2 | score=0.117
+  Chris,  Just so I'm clear....you want to change this deal from Waddington to CNG/North, is that correct?  If that is, this deal is not booked anywhere in TAGG for the term at waddington.  It is all booked at the customer price of Tetco/M3.  If you are actually changing the physical location, the p&l
+  Email 3876 | forney-j | community=1 | score=0.115
+  Item One The Frontera Plant is scheduled to sell 450 mw's for tomorrow.   I sold them a financial swap @ $24 for the whole day.   For the first part of the day we will be running extremely short.   We will just  that we are having problems coming up. This is the amount that will be short:  he7 - 420
+
+=================================================================
+COMMUNITY TOPIC MIXTURES
+=================================================================
+Values are mean normalized topic weights (percentages).
+
+Community 1 (1,854 emails): Topic 14=20.0%, Topic 7=16.8%, Topic 12=10.1%, Topic 0=9.0%, Topic 13=7.6%
+Community 2 (1,114 emails): Topic 14=26.4%, Topic 5=13.6%, Topic 12=10.7%, Topic 7=10.7%, Topic 9=7.2%
+Community 3 (794 emails): Topic 14=40.6%, Topic 7=9.0%, Topic 5=8.9%, Topic 9=8.2%, Topic 12=8.1%
+Community 4 (1,973 emails): Topic 7=21.3%, Topic 14=12.4%, Topic 6=10.0%, Topic 12=9.3%, Topic 0=8.3%
+Community 5 (2,971 emails): Topic 6=22.9%, Topic 2=14.5%, Topic 7=11.8%, Topic 14=10.7%, Topic 5=6.4%
+Community 6 (1,232 emails): Topic 6=30.6%, Topic 14=12.6%, Topic 5=10.3%, Topic 7=10.2%, Topic 12=6.5%
+Community 7 (509 emails): Topic 14=35.0%, Topic 7=10.0%, Topic 6=9.0%, Topic 0=8.2%, Topic 5=8.0%
+Community 8 (642 emails): Topic 14=30.3%, Topic 7=12.3%, Topic 12=12.0%, Topic 9=7.3%, Topic 0=7.1%
+Community 9 (1,775 emails): Topic 0=31.8%, Topic 7=11.5%, Topic 11=10.4%, Topic 6=9.7%, Topic 12=6.8%

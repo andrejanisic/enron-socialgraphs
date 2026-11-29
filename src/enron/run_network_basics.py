@@ -97,7 +97,9 @@ def main():
     rng = np.random.default_rng(2026)
 
     # 1. graphs
-    G = load_email_graph()
+    # the same people as run_communities: the 148 mailbox owners plus the seven finance
+    # managers without a mailbox, whose emails with the 148 were added
+    G = load_email_graph(mailboxes_only=False)
     people = load_people()
     D_all, H_all = to_directed(G), to_undirected(G)
     linked = [n for n in H_all if H_all.degree(n) > 0]

@@ -18,6 +18,10 @@ Usage (from the project root):
     uv run python -m enron.run_communities
     uv run python -m enron.run_communities --seeds 50 --nulls 100 --perms 1000
 
+Community names: data/community_names.csv (written by hand). Names are matched to the
+communities by their departments, not by number, so they stay right when a rerun finds
+the communities in another order or one more or fewer.
+
 Outputs: results/communities/ (summary.md + CSV tables, including
 seed_partitions.csv used by run_brokers) and figures/ (.png):
 main text: fig_communities, fig_email_matrix, fig_community_heatmap;
@@ -31,12 +35,13 @@ import pandas as pd
 
 from enron import communities as cm
 from enron.loaders import load_email_graph, load_people, to_undirected
-from enron.paths import FIGURES_DIR, PROJECT_ROOT, RESULTS_DIR
+from enron.paths import DATA_DIR, FIGURES_DIR, PROJECT_ROOT, RESULTS_DIR
 from enron.plots import (plot_community_heatmap, plot_community_network,
                          plot_email_between, plot_mixing_matrix)
 from enron.reporting import fmt_p, md_table
 
 OUT = RESULTS_DIR / "communities"
+NAMES = DATA_DIR / "community_names.csv"   # name, check_departments (written by hand)
 
 
 def parse_args():
@@ -145,7 +150,7 @@ def main():
 
     # 1. data
     people = load_people()
-    H_all = to_undirected(load_email_graph())
+    H_all = to_undirected(load_email_graph(mailboxes_only=False))
     H, isolates = cm.split_isolates(H_all)
     nodes = sorted(H.nodes())
     missing = [n for n in nodes if n not in people.index]
@@ -180,7 +185,7 @@ def main():
     sweep = cm.resolution_sweep(H, nodes, people, seeds=args.seeds)
 
     # figure
-    names = cm.group_names(members)
+    names = cm.group_names(members) | cm.hand_names(members, NAMES)
     backbone = cm.disparity_backbone(H)
     plot_community_network(H, backbone, members, names, FIGURES_DIR / "fig_communities")
 
